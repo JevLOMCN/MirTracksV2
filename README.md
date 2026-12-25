@@ -78,14 +78,15 @@ node tools/SeedDemo/seed.js --clear                        # remove demo servers
 |---|---|
 | Mir 2 [Crystal](https://github.com/Suprcode/Crystal) | [integration/crystal/README.md](integration/crystal/README.md) |
 | Mir 3 [Zircon](https://github.com/Suprcode/Zircon) | [integration/zircon/README.md](integration/zircon/README.md) |
-| [Mir 1](https://github.com/JevLOMCN/Carbon) (Carbon), Mir 2 Heroes, Mir 3 3.55 / Xtreme, [Mir 3D](https://github.com/JevLOMCN/CQYH), [Mir 4](https://github.com/JevLOMCN/Topaz) (Topaz), Woool (Onyx) | Listings supported; reporting code not written yet |
+| Mir 1 [Carbon](https://github.com/JevLOMCN/Carbon) | [integration/carbon/README.md](integration/carbon/README.md) |
+| Mir 2 Heroes, Mir 3 3.55 / Xtreme, [Mir 3D](https://github.com/JevLOMCN/CQYH), [Mir 4](https://github.com/JevLOMCN/Topaz) (Topaz), Woool (Onyx) | Listings supported; reporting code not written yet |
 
 Each guide has the new files, a `.patch`, exact before/after edits and the ini settings. Overview for owners: [docs/SERVER-OWNER-GUIDE.md](docs/SERVER-OWNER-GUIDE.md).
 
 ## Status
 
 - The backend and site have been run end to end against the included simulator and demo seeder.
-- The [Crystal](https://github.com/Suprcode/Crystal) and [Zircon](https://github.com/Suprcode/Zircon) integrations **compile** but have **not yet been tested against a live game server and client**. Treat them as a starting point and test on a dev server first.
+- The [Crystal](https://github.com/Suprcode/Crystal), [Zircon](https://github.com/Suprcode/Zircon) and [Carbon](https://github.com/JevLOMCN/Carbon) integrations **compile** but have **not yet been tested against a live game server and client**. Treat them as a starting point and test on a dev server first.
 - Players who connect through a proxy or tunnel will not match the IP their server reports, so they will not count as verified.
 
 ## Repository layout
@@ -102,4 +103,4 @@ data/                             runtime data (git-ignored)
 
 ## License
 
-See [LICENSE](LICENSE). The files under `integration/` are patches and additions for the [Crystal](https://github.com/Suprcode/Crystal) and [Zircon](https://github.com/Suprcode/Zircon) projects and remain subject to those projects' own licenses.
+See [LICENSE](LICENSE). The files under `integration/` are patches and additions for the [Crystal](https://github.com/Suprcode/Crystal), [Zircon](https://github.com/Suprcode/Zircon) and [Carbon](https://github.com/JevLOMCN/Carbon) projects and remain subject to those projects' own licenses.

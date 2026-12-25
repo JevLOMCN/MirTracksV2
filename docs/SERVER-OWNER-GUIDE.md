@@ -17,8 +17,9 @@
 ## Steps
 1. Ask the MirTracks admin to register your server at `/admin.html` (or do it yourself with the admin key). You get a **Server ID** and a **Secret**, shown once. Keep the secret private and never put it in the client.
 2. Follow the guide for your game:
-   - Mir 2 Crystal: [`integration/crystal/README.md`](../integration/crystal/README.md)
-   - Mir 3 Zircon: [`integration/zircon/README.md`](../integration/zircon/README.md)
+   - Mir 2 [Crystal](https://github.com/Suprcode/Crystal): [`integration/crystal/README.md`](../integration/crystal/README.md)
+   - Mir 3 [Zircon](https://github.com/Suprcode/Zircon): [`integration/zircon/README.md`](../integration/zircon/README.md)
+   - Mir 1 [Carbon](https://github.com/JevLOMCN/Carbon): [`integration/carbon/README.md`](../integration/carbon/README.md)
 
    Each has the new files (`files/`), a `.patch`, before/after edits and ini settings. Server needs `Url`, `ServerId`, `Secret`. Client needs only `Url` and `ServerId`.
 3. Use the same MirTracks URL on both sides. Use HTTPS on a public deployment.

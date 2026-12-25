@@ -1,0 +1,96 @@
+diff --git a/Server/MirEnvir/Envir.cs b/Server/MirEnvir/Envir.cs
+index c0c35bb..beb2aa7 100644
+--- a/Server/MirEnvir/Envir.cs
++++ b/Server/MirEnvir/Envir.cs
+@@ -529,6 +529,8 @@ namespace Server.MirEnvir
+ 
+                         Process();
+ 
++                        MirTracksReporter.Tick(this); // MirTracks
++
+                         if (Time >= saveTime)
+                         {
+                             saveTime = Time + Settings.SaveDelay * Settings.Minute;
+diff --git a/Server/Settings.cs b/Server/Settings.cs
+index dcd8015..c23bf94 100644
+--- a/Server/Settings.cs
++++ b/Server/Settings.cs
+@@ -95,6 +95,11 @@ namespace Server
+                            ExpMobLevelDifference = true;
+         public static int LineMessageTimer = 10;
+ 
++        // MirTracks
++        public static bool MirTracksEnabled = false;
++        public static string MirTracksUrl = "", MirTracksSecret = "";
++        public static int MirTracksServerId = 0, MirTracksIntervalSeconds = 300;
++
+         //Database
+         public static int SaveDelay = 5;
+         public static short CredxGold = 30;
+@@ -352,6 +357,13 @@ namespace Server
+             GameMasterEffect = Reader.ReadBoolean("Optional", "GameMasterEffect", GameMasterEffect);
+             LineMessageTimer = Reader.ReadInt32("Optional", "LineMessageTimer", LineMessageTimer);
+ 
++            // MirTracks
++            MirTracksEnabled = Reader.ReadBoolean("MirTracks", "Enabled", MirTracksEnabled);
++            MirTracksUrl = Reader.ReadString("MirTracks", "Url", MirTracksUrl);
++            MirTracksServerId = Reader.ReadInt32("MirTracks", "ServerId", MirTracksServerId);
++            MirTracksSecret = Reader.ReadString("MirTracks", "Secret", MirTracksSecret);
++            MirTracksIntervalSeconds = Reader.ReadInt32("MirTracks", "IntervalSeconds", MirTracksIntervalSeconds);
++
+             //Database
+             SaveDelay = Reader.ReadInt32("Database", "SaveDelay", SaveDelay);
+             CredxGold = Reader.ReadInt16("Database", "CredxGold", CredxGold);
+@@ -630,6 +642,13 @@ namespace Server
+             Reader.Write("Optional", "GameMasterEffect", GameMasterEffect);
+             Reader.Write("Optional", "LineMessageTimer", LineMessageTimer);
+ 
++            // MirTracks
++            Reader.Write("MirTracks", "Enabled", MirTracksEnabled);
++            Reader.Write("MirTracks", "Url", MirTracksUrl);
++            Reader.Write("MirTracks", "ServerId", MirTracksServerId);
++            Reader.Write("MirTracks", "Secret", MirTracksSecret);
++            Reader.Write("MirTracks", "IntervalSeconds", MirTracksIntervalSeconds);
++
+             //Database
+             Reader.Write("Database", "SaveDelay", SaveDelay);
+             Reader.Write("Database", "CredxGold", CredxGold);
+diff --git a/Client/Settings.cs b/Client/Settings.cs
+index b39812f..0b9294b 100644
+--- a/Client/Settings.cs
++++ b/Client/Settings.cs
+@@ -58,6 +58,10 @@ namespace Client
+         public static int Port = 7000;
+         public const int TimeOut = 5000;
+ 
++        // MirTracks (set here, or in Mir1Config.ini [MirTracks] Url= / ServerId=; disabled when empty/0)
++        public static string MirTracksUrl = "";
++        public static int MirTracksServerId = 0;
++
+         //Sound
+         public static int SoundOverLap = 3;
+         private static byte _volume = 100;
+@@ -195,6 +199,10 @@ namespace Client
+                 Port = Reader.ReadInt32("Network", "Port", Port);
+             }
+ 
++            // MirTracks
++            MirTracksUrl = Reader.ReadString("MirTracks", "Url", MirTracksUrl);
++            MirTracksServerId = Reader.ReadInt32("MirTracks", "ServerId", MirTracksServerId);
++
+             //Logs
+             LogErrors = Reader.ReadBoolean("Logs", "LogErrors", LogErrors);
+             LogChat = Reader.ReadBoolean("Logs", "LogChat", LogChat);
+diff --git a/Client/MirScenes/GameScene.cs b/Client/MirScenes/GameScene.cs
+index 762dda3..b958595 100644
+--- a/Client/MirScenes/GameScene.cs
++++ b/Client/MirScenes/GameScene.cs
+@@ -812,6 +812,8 @@ namespace Client.MirScenes
+                 Network.Enqueue(new C.KeepAlive() { Time = CMain.Time });
+             }
+ 
++            MirTracksPinger.Tick(User, MapControl?.FileName); // MirTracks
++
+             TimerControl.Process();
+             CompassControl.Process();
+             RankingDialog.Process();
