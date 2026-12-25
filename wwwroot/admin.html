@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin - MirTracks</title>
+<link rel="icon" href="img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img class="logo" src="img/favicon.png" alt="" width="28" height="28">MirTracks</a>
+  <nav aria-label="Main"><a href="index.html">Servers</a><a href="admin.html" aria-current="page">Admin</a>
+  <button class="btn sm" id="themeBtn" type="button">Theme</button></nav>
+</div></header>
+<main id="main"><div class="wrap">
+  <h1>Admin</h1>
+  <p class="sub">Register game servers and manage their secrets.</p>
+
+  <section class="card" id="login" aria-labelledby="h-login" style="margin-bottom:16px">
+    <h2 id="h-login">Admin key</h2>
+    <form id="loginForm" class="form" autocomplete="off">
+      <div><label for="key">X-Admin-Key</label><input id="key" type="password" required autocomplete="off"></div>
+      <div><button class="btn primary" type="submit">Unlock</button> <button class="btn" type="button" id="logout" hidden>Forget key</button></div>
+    </form>
+    <div id="loginMsg" role="alert"></div>
+    <p class="small muted">The key is kept in this browser tab only (sessionStorage) and sent solely to this site's API.</p>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card" aria-labelledby="h-new" style="margin-bottom:16px">
+      <h2 id="h-new">Register a new server</h2>
+      <form id="newForm" class="form">
+        <div><label for="n-name">Name</label><input id="n-name" required maxlength="80"></div>
+        <div><label for="n-game">Game</label><select id="n-game"></select></div>
+        <div><label for="n-ed">Edition</label><select id="n-ed"></select></div>
+        <div><label for="n-launch">Launch date</label><input id="n-launch" type="date" aria-describedby="n-launch-h"><div class="small muted" id="n-launch-h">Optional, may be in the past. Default: today.</div></div>
+        <div class="opt"><label for="n-exp">EXP rate</label><select id="n-exp"></select><input id="n-expc" placeholder="e.g. x50" maxlength="40" aria-label="Custom EXP rate" hidden></div>
+        <div class="opt"><label for="n-drop">Drop rate</label><select id="n-drop"></select><input id="n-dropc" placeholder="e.g. x3" maxlength="40" aria-label="Custom drop rate" hidden></div>
+        <div><label for="n-host">Server IP / Host</label><input id="n-host" placeholder="203.0.113.10" maxlength="253" autocomplete="off" aria-describedby="n-host-h"><div class="small muted" id="n-host-h">Admin only, never shown publicly.</div></div>
+        <div><label for="n-sp">Status port</label><input id="n-sp" type="number" min="1" max="65535" value="7000"></div>
+        <div><label for="n-uc">User-count port</label><input id="n-uc" type="number" min="1" max="65535" value="3000"></div>
+        <div><label for="n-web">Website</label><input id="n-web" type="url" placeholder="https://" maxlength="300"></div>
+        <div><label for="n-ad">LOMCN advert URL</label><input id="n-ad" type="url" placeholder="https://www.lomcn.net/forum/threads/..." maxlength="300"></div>
+        <div><label for="n-disc">LOMCN discussion URL</label><input id="n-disc" type="url" placeholder="https://www.lomcn.net/forum/threads/..." maxlength="300"></div>
+        <div><label for="n-own">Owner name</label><input id="n-own" maxlength="60"></div>
+        <div><label for="n-ownu">Owner LOMCN profile URL</label><input id="n-ownu" type="url" placeholder="https://www.lomcn.net/forum/members/..." maxlength="300"></div>
+        <div><button class="btn primary" type="submit" id="n-submit">Register</button> <button class="btn" type="button" id="n-cancel" hidden>Cancel edit</button></div>
+      </form>
+      <div id="newMsg" role="alert"></div>
+      <div id="secretBox" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-list">
+      <div class="toolbar"><h2 id="h-list" class="grow" style="margin:0">Registered servers</h2><button class="btn sm" id="reload" type="button">Reload</button></div>
+      <div id="listMsg" role="alert"></div>
+      <div class="tscroll" id="list"></div>
+    </section>
+  </div>
+</div></main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT"></h2><p id="dlgP"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="dlgNo" type="button">Cancel</button><button class="btn danger" id="dlgYes" type="button">Confirm</button></div>
+</dialog>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

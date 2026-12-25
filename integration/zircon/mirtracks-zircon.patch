@@ -1,0 +1,53 @@
+--- a/ServerLibrary/Envir/Config.cs
++++ b/ServerLibrary/Envir/Config.cs
+@@ -156,6 +156,14 @@ namespace Server.Envir
+         public static int FishPointFailureRewardMin { get; set; } = 0;
+         public static int FishPointFailureRewardMax { get; set; } = 5;
+
++        // MirTracks
++        [ConfigSection("MirTracks")]
++        public static bool MirTracksEnabled { get; set; } = false;
++        public static string MirTracksUrl { get; set; } = "";
++        public static int MirTracksServerId { get; set; } = 0;
++        public static string MirTracksSecret { get; set; } = "";
++        public static int MirTracksIntervalSeconds { get; set; } = 300;
++
+         public static void LoadVersion()
+         {
+             try
+--- a/ServerLibrary/Envir/SEnvir.cs
++++ b/ServerLibrary/Envir/SEnvir.cs
+@@ -1509,6 +1509,8 @@ namespace Server.Envir
+                         previousTotalReceived = TotalBytesReceived;
+                         previousTotalSent = TotalBytesSent;
+
++                        MirTracksReporter.Tick(); // MirTracks
++
+                         if (Now >= UserCountTime)
+                         {
+                             UserCountTime = Now.AddMinutes(5);
+--- a/Client/Envir/Config.cs
++++ b/Client/Envir/Config.cs
+@@ -19,6 +19,11 @@ namespace Client.Envir
+         public static int Port { get; set; } = DefaultPort;
+         public static TimeSpan TimeOutDuration { get; set; } = TimeSpan.FromSeconds(15);
+
++        // MirTracks (optional override of the constants in MirTracksPinger.cs)
++        [ConfigSection("MirTracks")]
++        public static string MirTracksUrl { get; set; } = "";
++        public static int MirTracksServerId { get; set; } = 0;
++
+         [ConfigSection("Audit")]
+         public static bool SentryEnabled { get; set; } = false;
+         public static string SentryDSN { get; set; } = "";
+--- a/Client/Scenes/GameScene.cs
++++ b/Client/Scenes/GameScene.cs
+@@ -1231,6 +1231,8 @@ namespace Client.Scenes
+         {
+             base.Process();
+
++            MirTracksPinger.Tick(); // MirTracks
++
+             if (CEnvir.Now >= MoveTime)
+             {
+                 MoveTime = CEnvir.Now.AddMilliseconds(100);

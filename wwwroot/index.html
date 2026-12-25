@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MirTracks - Mir server player stats</title>
+<meta name="description" content="Live, verified player counts for Mir servers.">
+<link rel="icon" href="img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img class="logo" src="img/favicon.png" alt="" width="28" height="28">MirTracks</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Servers</a><a href="admin.html">Admin</a>
+  <button class="btn sm" id="themeBtn" type="button">Theme</button></nav>
+</div></header>
+<main id="main"><div class="wrap">
+  <h1>Mir server rankings</h1>
+  <p class="sub">Live player counts, ranked by unique players (one count per IP address). Updates every 30 seconds.</p>
+  <section class="strip" id="overview" aria-label="Network overview" aria-live="polite"></section>
+  <section aria-labelledby="lh">
+    <h2 id="lh">Servers</h2>
+    <div id="filters"></div>
+    <div id="list" aria-live="polite"><div class="skel"></div></div>
+  </section>
+  <footer>All times shown in your local time zone. Data is collected from server heartbeats and cross-checked by game clients.<br><span id="upd"></span></footer>
+</div></main>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
